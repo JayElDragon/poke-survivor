@@ -657,8 +657,8 @@ const HW_PULL := 5
 # (notas, correo, chats), y tambien el contenido de save.json pegado tal cual.
 static func parse_save_code(raw: String) -> Variant:
 	var t: String = raw.strip_edges()
-	if t.begins_with("\ufeff"):
-		t = t.substr(1)
+	if not t.is_empty() and t.unicode_at(0) == 0xFEFF:
+        t = t.substr(1)
 	if t.begins_with("{"):
 		return JSON.parse_string(t)
 	var re := RegEx.new()
